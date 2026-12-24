@@ -1,0 +1,17 @@
+name: Unzip Archives
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: postleo/unzipp@v1
+        with:
+          pattern: "WEB PANEL.zip"
+          delete-zip: "true"
+          commit: "true"
